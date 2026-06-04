@@ -1,0 +1,21 @@
+# Virtual Environments
+venv/
+env/
+.env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Generated Output Files (Optional, remove if you want these on GitHub)
+submission.csv
+demand_distribution.png
+correlation_matrix.png
+
+# Editor / OS
+.vscode/
+.DS_Store

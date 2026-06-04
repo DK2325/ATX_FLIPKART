@@ -1,0 +1,31 @@
+# Traffic Demand Prediction - Approach & Details
+
+## 1. Approach Overview
+The objective of this challenge is to predict the demand for traffic based on geographic, temporal, and environmental factors. The end-to-end pipeline handles data ingestion, preprocessing, visualization, model training, evaluation, and final prediction.
+
+Our approach consists of the following steps:
+1. **Data Loading:** Read `train.csv` and `test.csv` using Pandas.
+2. **Data Cleaning:** Removed duplicated records and imputed missing values by filling them with the mode (most frequent value) of each respective column to maintain data integrity without dropping too many rows.
+3. **Exploratory Data Analysis (EDA):** Visualized the distribution of the target variable (`demand`) and generated a correlation heatmap to understand relationships between features.
+4. **Data Splitting & Scaling:** Split the training data into an 80/20 train-validation set to evaluate models locally. Applied `StandardScaler` to normalize the feature values.
+5. **Model Evaluation:** Trained three different models (Linear Regression, Random Forest Regressor, and Gradient Boosting Regressor). Models were evaluated using the Hackerearth specific metric: `score = max(0, 100 * r2_score)`.
+6. **Final Prediction:** Selected the best performing model, retrained it on the entire dataset (for maximum context), and generated predictions for `test.csv`, formatting it as `submission.csv`.
+
+## 2. Feature Engineering
+The dataset contains several categorical attributes representing time and location. The feature engineering steps included:
+- **Label Encoding:** Machine learning models require numerical input. We applied `LabelEncoder` to the categorical variables: `geohash`, `day`, `timestamp`, `RoadType`, `LargeVehicles`, `Landmarks`, and `Weather`. To ensure consistent mapping between train and test datasets, the encoder was fit on the combined unique values of both sets before transforming them.
+- **Feature Scaling:** Since variables are inherently measured on different scales (e.g., encoded categorical data vs continuous values), we utilized `StandardScaler` to standardize features by removing the mean and scaling to unit variance. This significantly benefits distance-based algorithms and gradient descent convergence.
+
+## 3. Tools Used
+- **Python 3:** Core programming language.
+- **Pandas & NumPy:** For robust data manipulation and numerical operations.
+- **Matplotlib & Seaborn:** For exploratory data visualizations (Distribution plots, Heatmaps).
+- **Scikit-Learn (sklearn):** Main library utilized for preprocessing (`LabelEncoder`, `StandardScaler`), data splitting (`train_test_split`), Machine Learning models (`LinearRegression`, `RandomForestRegressor`, `GradientBoostingRegressor`), and metrics (`r2_score`).
+- **Jupyter Notebook:** Interactive environment used to build and explain the data science pipeline (`p.ipynb`).
+
+## 4. Relevant Source Files
+- `p.ipynb` : The main Jupyter Notebook containing the interactive, step-by-step Machine Learning pipeline.
+- `pipeline.py` : Automatable Python script mirroring the pipeline for quick terminal execution.
+- `approach.txt` : This documentation file.
+- `dataset/train.csv` & `dataset/test.csv` : The provided data files.
+- `submission.csv` : The generated output predictions formatted for submission.
